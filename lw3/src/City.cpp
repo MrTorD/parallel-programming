@@ -95,6 +95,7 @@ std::ostream& City::PrintSimulationResult(std::ostream& output) const
 	output << std::format("Balances sum: {}\n", balancesSum);
 	output << std::format("Total money:: {}\n", bankCash + balancesSum);
 	output << std::format("Start capital: {}\n", m_startCapital);
+	output << std::format("IsParallel: {}\n", m_isParallel ? "true" : "false");
 	output << std::format("Operations count: {}\n", m_bank.GetOperationsCount());
 
 	return output;

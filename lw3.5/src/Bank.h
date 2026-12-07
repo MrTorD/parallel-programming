@@ -5,6 +5,7 @@
 #include <atomic>
 #include <map>
 #include <mutex>
+#include <shared_mutex>
 
 class Bank
 {
@@ -30,6 +31,8 @@ public:
 		{
 			throw std::out_of_range("Can't send negative amount of money");
 		}
+		
+		std::shared_lock lock(m_accMutex);
 
 		if (!m_accountBalances.count(srcAccountId) || !m_accountBalances.count(dstAccountId))
 		{
@@ -62,6 +65,8 @@ public:
 
 	[[nodiscard]] Money GetAccountBalance(AccountId accountId) const
 	{
+		std::shared_lock lock(m_accMutex);
+
 		if (!m_accountBalances.contains(accountId))
 		{
 			throw BankOperationError("Account with id " + std::to_string(accountId) + " doesn't exist");
@@ -76,6 +81,8 @@ public:
 		{
 			throw std::out_of_range("Can't withdraw negative amount of money");
 		}
+
+		std::shared_lock lock(m_accMutex);
 
 		if (!m_accountBalances.contains(account))
 		{
@@ -108,6 +115,8 @@ public:
 			throw BankOperationError("Can't deposit amount more than total cash");
 		}
 
+		std::shared_lock lock(m_accMutex);
+
 		if (!m_accountBalances.count(account))
 		{
 			throw BankOperationError("Account doesn't exist");
@@ -128,6 +137,8 @@ public:
 			throw BankOperationError("Couldn't open new account. Max account amount has reached");
 		}
 
+		std::unique_lock lock(m_accMutex);
+
 		m_accountBalances.emplace(++m_lastAccountId, 0);
 
 		return m_lastAccountId;
@@ -135,6 +146,8 @@ public:
 
 	[[nodiscard]] Money CloseAccount(AccountId accountId)
 	{
+		std::unique_lock lock(m_accMutex);
+
 		if (!m_accountBalances.contains(accountId))
 		{
 			throw BankOperationError("Can't close unexisting account");
@@ -151,6 +164,7 @@ public:
 
 	Money BalancesSum() const
 	{
+		std::shared_lock lock(m_accMutex);
 		Money total = 0;
 		for (auto& [accountId, money] : m_accountBalances)
 		{
@@ -163,6 +177,7 @@ public:
 private:
 	std::map<AccountId, std::atomic<Money>> m_accountBalances;
 	Money m_cash;
+	mutable std::shared_mutex m_accMutex;
 	AccountId m_lastAccountId;
 	std::atomic<size_t> m_operationsCount;
 };
