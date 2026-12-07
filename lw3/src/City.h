@@ -9,7 +9,7 @@
 class City
 {
 public:
-	City(const std::vector<MemberData>& membersData, const std::set<MemberKey>& membersWithoutAcc, Money cashPerPerson, bool IsParallel);
+	City(const std::vector<MemberData>& membersData, const std::set<MemberKey>& membersWithoutAcc, Money cashPerPerson, bool IsParallel, bool isLoud);
 
 	std::ostream& StartSimulation(std::ostream& output, std::chrono::seconds duration);
 	std::ostream& PrintSimulationResult(std::ostream& output) const;
@@ -26,6 +26,7 @@ private:
 	std::ostream& SimulateMove(std::ostream& output);
 
 	bool m_isParallel;
+	bool m_isLoud;
 	MembersMap m_members;
 	Bank m_bank;
 	int m_currDay;

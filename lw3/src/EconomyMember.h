@@ -21,7 +21,7 @@ public:
 	void SetAccountId(AccountId accountId);
 	void SetAction(Action action);
 
-	void DoAction(MembersMap& members, Bank& bank, int day) const;
+	void DoAction(MembersMap& members, Bank& bank, int day, bool isLoud) const;
 
 private:
 	std::string m_name;

@@ -10,9 +10,9 @@ int main(int argc, char* argv[])
 {
 	try
 	{
-		auto [duration, isParallel] = ReadParams(std::cin, argc, argv);
+		auto [duration, isParallel, isLoud] = ReadParams(std::cin, argc, argv);
 
-		City city(MEMBERS_DATA, MEMBERS_KEYS_WITHOUT_ACCOUNT, CASH_PER_PERSON, isParallel);
+		City city(MEMBERS_DATA, MEMBERS_KEYS_WITHOUT_ACCOUNT, CASH_PER_PERSON, isParallel, isLoud);
 
 		city.StartSimulation(std::cout, duration);
 		city.PrintSimulationResult(std::cout);

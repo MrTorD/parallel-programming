@@ -178,6 +178,6 @@ private:
 	std::map<AccountId, Money> m_accountBalances;
 	Money m_cash;
 	AccountId m_lastAccountId;
-	size_t m_operationsCount;
+	std::atomic<size_t> m_operationsCount;
 	mutable std::mutex m_mutex;
 };

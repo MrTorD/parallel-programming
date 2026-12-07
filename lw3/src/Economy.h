@@ -18,4 +18,4 @@ enum class MemberKey
 using AccountId = unsigned long long;
 using Money = long long;
 using MembersMap = std::unordered_map<MemberKey, EconomyMember>;
-using Action = std::function<void(MembersMap&, Bank&, int currentDay)>;
+using Action = std::function<void(MembersMap&, Bank&, int currentDay, bool isLoud)>;

@@ -84,7 +84,7 @@ void EconomyMember::SetAction(Action action)
 	m_action = std::move(action);
 }
 
-void EconomyMember::DoAction(MembersMap& members, Bank& bank, int day) const
+void EconomyMember::DoAction(MembersMap& members, Bank& bank, int day, bool isLoud) const
 {
-	m_action(members, bank, day);
+	m_action(members, bank, day, isLoud);
 }

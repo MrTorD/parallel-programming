@@ -185,7 +185,7 @@ TEST(Bank, BalancesSum)
 TEST(EconomyMember, NegativeCashInit)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 
 	ASSERT_THROW(EconomyMember member(name, -1, action), std::out_of_range);
 }
@@ -193,7 +193,7 @@ TEST(EconomyMember, NegativeCashInit)
 TEST(EconomyMember, CorrectInit)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 
 	EconomyMember member(name, 5, action);
 
@@ -203,7 +203,7 @@ TEST(EconomyMember, CorrectInit)
 TEST(EconomyMember, GetName)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 
 	EconomyMember member(name, 5, action);
 
@@ -214,7 +214,7 @@ TEST(EconomyMember, NoAccGetAccountId)
 {
 	std::string name = "Ivan";
 
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 
 	EconomyMember member(name, 5, action);
 
@@ -224,7 +224,7 @@ TEST(EconomyMember, NoAccGetAccountId)
 TEST(EconomyMember, CorrectAccGetAccountId)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 
 	EconomyMember member(name, 5, action);
 	member.SetAccountId(1);
@@ -236,7 +236,7 @@ TEST(EconomyMember, NoAccWithdraw)
 {
 	Bank bank(5);
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member(name, 5, action);
 
 	ASSERT_THROW(member.Withdraw(bank, 1), EconomyMemberActionError);
@@ -246,7 +246,7 @@ TEST(EconomyMember, CorrectlyWithdraw)
 {
 	Bank bank(50);
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member(name, 50, action);
 	member.SetAccountId(bank.OpenAccount());
 
@@ -260,7 +260,7 @@ TEST(EconomyMember, CorrectlyWithdraw)
 TEST(EconomyMember, NegativeAmountRecieveCash)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member(name, 5, action);
 
 	ASSERT_THROW(member.RecieveCash(-1), EconomyMemberActionError);
@@ -269,7 +269,7 @@ TEST(EconomyMember, NegativeAmountRecieveCash)
 TEST(EconomyMember, CorrectRecieveCash)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member(name, 5, action);
 
 	member.RecieveCash(15);
@@ -280,7 +280,7 @@ TEST(EconomyMember, CorrectRecieveCash)
 TEST(EconomyMember, MoreThanOwnGiveCash)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member1(name, 5, action);
 	EconomyMember member2(name, 10, action);
 
@@ -290,7 +290,7 @@ TEST(EconomyMember, MoreThanOwnGiveCash)
 TEST(EconomyMember, CorrectGiveCash)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member1(name, 5, action);
 	EconomyMember member2(name, 10, action);
 
@@ -303,7 +303,7 @@ TEST(EconomyMember, CorrectGiveCash)
 TEST(EconomyMember, SetAccountId)
 {
 	std::string name = "Ivan";
-	Action action = [](MembersMap&, Bank&, int) {};
+	Action action = [](MembersMap&, Bank&, int, bool) {};
 	EconomyMember member(name, 5, action);
 
 	ASSERT_EQ(member.GetAccountId().has_value(), false);
@@ -316,7 +316,7 @@ TEST(EconomyMember, SetAccountId)
 TEST(City, InitCity)
 {
 	Money cashPerPerson = 50;
-	City city(MEMBERS_DATA, MEMBERS_KEYS_WITHOUT_ACCOUNT, cashPerPerson, true);
+	City city(MEMBERS_DATA, MEMBERS_KEYS_WITHOUT_ACCOUNT, cashPerPerson, true, false);
 
 	auto totalCash = city.CountCash();
 	ASSERT_EQ(cashPerPerson * MEMBERS_DATA.size(), totalCash);

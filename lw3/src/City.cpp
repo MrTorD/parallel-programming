@@ -7,8 +7,9 @@
 #include <iostream>
 #include <thread>
 
-City::City(const std::vector<MemberData>& membersData, const std::set<MemberKey>& membersWithoutAccount, Money cashPerPerson, bool isParallel)
+City::City(const std::vector<MemberData>& membersData, const std::set<MemberKey>& membersWithoutAccount, Money cashPerPerson, bool isParallel, bool isLoud)
 	: m_isParallel(isParallel)
+	, m_isLoud(isLoud)
 	, m_members(CreateMembers(membersData, cashPerPerson))
 	, m_bank(CountCash())
 	, m_currDay(0)
@@ -46,13 +47,19 @@ std::ostream& City::StartSimulation(std::ostream& output, std::chrono::seconds d
 
 void City::DoAction(MemberKey key, const EconomyMember& member, std::ostream& output)
 {
-	output << std::format("\n{} before move:\n", member.GetName());
-	PrintMemberMoney(output, member);
+	if (m_isLoud)
+	{
+		output << std::format("\n{} before move:\n", member.GetName());
+		PrintMemberMoney(output, member);
+	}
 
-	member.DoAction(m_members, m_bank, m_currDay);
+	member.DoAction(m_members, m_bank, m_currDay, m_isLoud);
 
-	output << std::format("{} after move:\n", member.GetName());
-	PrintMemberMoney(output, member);
+	if (m_isLoud)
+	{
+		output << std::format("{} after move:\n", member.GetName());
+		PrintMemberMoney(output, member);
+	}
 }
 
 std::ostream& City::SimulateMove(std::ostream& output)

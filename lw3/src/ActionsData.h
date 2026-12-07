@@ -6,7 +6,7 @@
 
 #include <iostream>
 
-Action HOMER_ACTION = [](MembersMap& members, Bank& bank, int) {
+Action HOMER_ACTION = [](MembersMap& members, Bank& bank, int, bool isLoud) {
 	EconomyMember& homer = members.at(MemberKey::Homer);
 	EconomyMember& marge = members.at(MemberKey::Marge);
 	EconomyMember& lisa = members.at(MemberKey::Lisa);
@@ -31,7 +31,7 @@ Action HOMER_ACTION = [](MembersMap& members, Bank& bank, int) {
 
 	if (cash + balance < totalSpends)
 	{
-		std::cout << "Homer's skipping move\n";
+		if (isLoud)	std::cout << "Homer's skipping move\n";
 		return;
 	}
 
@@ -46,27 +46,28 @@ Action HOMER_ACTION = [](MembersMap& members, Bank& bank, int) {
 	if (balance < forMarge + forBurns)
 	{
 		auto deposit = forMarge + forBurns - balance;
-		std::cout << "Homer's deposing: " << deposit << "\n";
+		if (isLoud) std::cout << "Homer's deposing: " << deposit << "\n";
 		homer.DepositCash(bank, deposit);
 	}
 
-	std::cout << "Homer's doing transaction to Marge: " << forMarge << "\n";
+
+	if (isLoud) std::cout << "Homer's doing transaction to Marge: " << forMarge << "\n";
 	bank.SendMoney(id.value(), margeId.value(), forMarge);
-	std::cout << "Homer's doing transaction to Burns: " << forMarge << "\n";
+	if (isLoud) std::cout << "Homer's doing transaction to Burns: " << forMarge << "\n";
 	bank.SendMoney(id.value(), burnsId.value(), forBurns);
 
 	if (cash < forLisa + forBart)
 	{
 		homer.Withdraw(bank, forLisa + forBart - cash);
-		std::cout << "Homer's withdrawing: " << forLisa + forBart - cash << "\n";
+		if (isLoud) std::cout << "Homer's withdrawing: " << forLisa + forBart - cash << "\n";
 		homer.GiveCash(bart, forBart);
-		std::cout << "Homer's giving cash to Bart: " << forBart << "\n";
+		if (isLoud) std::cout << "Homer's giving cash to Bart: " << forBart << "\n";
 		homer.GiveCash(lisa, forLisa);
-		std::cout << "Homer's giving cash to Lisa: " << forLisa << "\n";
+		if (isLoud) std::cout << "Homer's giving cash to Lisa: " << forLisa << "\n";
 	}
 };
 
-Action MARGE_ACTION = [](MembersMap& members, Bank& bank, int) {
+Action MARGE_ACTION = [](MembersMap& members, Bank& bank, int, bool isLoud) {
 	EconomyMember& marge = members.at(MemberKey::Marge);
 	EconomyMember& apu = members.at(MemberKey::Apu);
 
@@ -84,22 +85,22 @@ Action MARGE_ACTION = [](MembersMap& members, Bank& bank, int) {
 
 	if (cash + balance < forApu)
 	{
-		std::cout << "Marge's skipping move\n";
+		if (isLoud) std::cout << "Marge's skipping move\n";
 		return;
 	}
 
 	if (balance < forApu)
 	{
 		auto deposit = forApu - balance;
-		std::cout << "Marge's depositing " << deposit << "\n";
+		if (isLoud) std::cout << "Marge's depositing " << deposit << "\n";
 		marge.DepositCash(bank, deposit);
 	}
 
 	bank.SendMoney(id.value(), apuId.value(), forApu);
-	std::cout << "Marge's doing transaction to Apu: " << forApu << "\n";
+	if (isLoud) std::cout << "Marge's doing transaction to Apu: " << forApu << "\n";
 };
 
-Action BART_ACTION = [](MembersMap& members, Bank&, int) {
+Action BART_ACTION = [](MembersMap& members, Bank&, int, bool isLoud) {
 	EconomyMember& bart = members.at(MemberKey::Bart);
 	EconomyMember& apu = members.at(MemberKey::Apu);
 
@@ -108,15 +109,15 @@ Action BART_ACTION = [](MembersMap& members, Bank&, int) {
 	auto cash = bart.GetCash();
 	if (cash < forApu)
 	{
-		std::cout << "Bart's skipping move\n";
+		if (isLoud) std::cout << "Bart's skipping move\n";
 		return;
 	}
 
 	bart.GiveCash(apu, forApu);
-	std::cout << "Bart's giving cash to Apu" << forApu << "\n";
+	if (isLoud) std::cout << "Bart's giving cash to Apu" << forApu << "\n";
 };
 
-Action LISA_ACTION = [](MembersMap& members, Bank&, int) {
+Action LISA_ACTION = [](MembersMap& members, Bank&, int, bool isLoud) {
 	EconomyMember& lisa = members.at(MemberKey::Lisa);
 	EconomyMember& apu = members.at(MemberKey::Apu);
 
@@ -125,15 +126,15 @@ Action LISA_ACTION = [](MembersMap& members, Bank&, int) {
 	auto cash = lisa.GetCash();
 	if (cash < forApu)
 	{
-		std::cout << "Lisa's skipping move\n";
+		if (isLoud) std::cout << "Lisa's skipping move\n";
 		return;
 	}
 
 	lisa.GiveCash(apu, forApu);
-	std::cout << "Lisa's giving cash to Apu: " << forApu << "\n";
+	if (isLoud) std::cout << "Lisa's giving cash to Apu: " << forApu << "\n";
 };
 
-Action APU_ACTION = [](MembersMap& members, Bank& bank, int) {
+Action APU_ACTION = [](MembersMap& members, Bank& bank, int, bool isLoud) {
 	EconomyMember& apu = members.at(MemberKey::Apu);
 	EconomyMember& burns = members.at(MemberKey::Burns);
 
@@ -150,7 +151,7 @@ Action APU_ACTION = [](MembersMap& members, Bank& bank, int) {
 	auto cash = apu.GetCash();
 	if (cash > 0)
 	{
-		std::cout << "Apu's deposting: " << cash << "\n";
+		if (isLoud) std::cout << "Apu's deposting: " << cash << "\n";
 		apu.DepositCash(bank, cash);
 	}
 
@@ -158,15 +159,15 @@ Action APU_ACTION = [](MembersMap& members, Bank& bank, int) {
 
 	if (balance < forBurns)
 	{
-		std::cout << "Apu's skipping move\n";
+		if (isLoud) std::cout << "Apu's skipping move\n";
 		return;
 	}
 
-	std::cout << "Apu's sending money to Burns: " << forBurns << "\n";
+	if (isLoud) std::cout << "Apu's sending money to Burns: " << forBurns << "\n";
 	bank.SendMoney(id.value(), burnsId.value(), forBurns);
 };
 
-Action BURNS_ACTION = [](MembersMap& members, Bank& bank, int) {
+Action BURNS_ACTION = [](MembersMap& members, Bank& bank, int, bool isLoud) {
 	EconomyMember& burns = members.at(MemberKey::Burns);
 	EconomyMember& homer = members.at(MemberKey::Homer);
 
@@ -188,17 +189,17 @@ Action BURNS_ACTION = [](MembersMap& members, Bank& bank, int) {
 
 	if (cash + balance < totalSpends)
 	{
-		std::cout << "Burns's skipping move\n";
+		if (isLoud) std::cout << "Burns's skipping move\n";
 		return;
 	}
 
 	if (balance < totalSpends)
 	{
 		auto deposit = totalSpends - balance;
-		std::cout << "Burns's deposting: " << deposit << "\n";
+		if (isLoud) std::cout << "Burns's deposting: " << deposit << "\n";
 		burns.DepositCash(bank, deposit);
 	}
 
-	std::cout << "Burns' sending money to Homer: " << forHomer << "\n";
+	if (isLoud) std::cout << "Burns' sending money to Homer: " << forHomer << "\n";
 	bank.SendMoney(id.value(), homerId.value(), forHomer);
 };
